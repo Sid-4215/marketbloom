@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'standalone',
-  // Updated for Next.js 16 - use serverExternalPackages instead
+  // Remove 'standalone' output for now to fix local testing
+  // output: 'standalone',
   serverExternalPackages: ['pg', 'nodemailer', 'jsonwebtoken'],
   trailingSlash: false,
   compiler: {
