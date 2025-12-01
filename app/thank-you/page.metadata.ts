@@ -18,8 +18,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Thank You – MarketBloom Studio",
-    description:
-      "Thanks for contacting MarketBloom! We'll get back to you soon.",
+    description: "Thanks for contacting MarketBloom! We'll get back to you soon.",
     images: ["https://marketbloom.digital/og-image.jpg"],
   },
 };

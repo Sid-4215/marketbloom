@@ -1,25 +1,19 @@
-'use client';
+"use client";
+
+declare global {
+  interface Window {
+    gtag?: (...args: any[]) => void;
+  }
+}
 
 import { useEffect } from "react";
 import Link from "next/link";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 
-declare global {
-  interface Window {
-    gtag: (...args: any[]) => void;
-  }
-}
-
 export default function ThankYou() {
   useEffect(() => {
-    if (typeof window !== "undefined" && typeof window.gtag !== "undefined") {
-      window.gtag("event", "conversion", {
-        send_to: "G-MJMX5TSJ75/conversion",
-        value: 1.0,
-        currency: "INR",
-      });
-
+    if (typeof window !== "undefined" && window.gtag) {
       window.gtag("event", "form_submission", {
         event_category: "Contact",
         event_label: "Thank You Page",
@@ -48,7 +42,6 @@ export default function ThankYou() {
 
             <div className="thank-you-card">
               <h3>What Happens Next?</h3>
-              <p>While you wait, here's what to expect:</p>
 
               <div className="next-steps">
                 <div className="step">
@@ -81,8 +74,7 @@ export default function ThankYou() {
 
             <div className="action-buttons">
               <Link href="/#portfolio" className="btn btn-outline">
-                <i className="fas fa-images"></i>
-                Browse Our Portfolio
+                <i className="fas fa-images"></i> Browse Our Portfolio
               </Link>
 
               <a
@@ -90,8 +82,7 @@ export default function ThankYou() {
                 target="_blank"
                 className="btn btn-whatsapp"
               >
-                <i className="fab fa-whatsapp"></i>
-                Message Us Directly
+                <i className="fab fa-whatsapp"></i> Message Us Directly
               </a>
             </div>
           </div>
