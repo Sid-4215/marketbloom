@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import { useEffect } from 'react'
 import Header from '../components/Header'
@@ -12,7 +12,6 @@ import Footer from '../components/Footer'
 
 export default function Home() {
   useEffect(() => {
-    // Fade-in effects
     const fadeEls = document.querySelectorAll(".fade-in");
     const handleFade = () => {
       const triggerBottom = window.innerHeight * 0.85;
@@ -39,7 +38,7 @@ export default function Home() {
       <div className="glow-bottom"></div>
 
       <Header />
-      
+
       <main>
         <Hero />
         <Services />
@@ -51,5 +50,5 @@ export default function Home() {
 
       <Footer />
     </>
-  )
+  );
 }
